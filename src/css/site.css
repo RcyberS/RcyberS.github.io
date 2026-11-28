@@ -83,8 +83,9 @@ main:focus{outline:none}
 .hero{position:relative;padding:72px 0 0}
 .hero__grid{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px 48px;align-items:center}
 .hero h1{font-size:clamp(44px,6.4vw,84px);line-height:.98;font-weight:600;letter-spacing:-.035em}
-.hero__role{font-size:clamp(21px,2.2vw,28px);line-height:1.3;margin-top:28px;max-width:30ch;letter-spacing:-.01em;color:var(--ink)}
+.hero__role{font-size:clamp(21px,2.2vw,28px);line-height:1.3;margin-top:28px;max-width:44ch;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 .hero__role::first-line{color:var(--ink)}
+.hero__focus{display:block;font-weight:400;margin-top:10px;font-size:clamp(16px,1.3vw,18px);line-height:1.55;letter-spacing:0;color:var(--ink-2);max-width:44ch}
 .hero__where{color:var(--accent);margin-top:12px;font-size:16px;font-weight:500}
 .hero__text{margin-top:24px;max-width:54ch;color:var(--ink-2)}
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
@@ -186,7 +187,8 @@ main:focus{outline:none}
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 5 1 13 0l1 4c-5 1-7 4-7 9h6v13zm20 0V15c0-9 5-14 13-15l1 4c-5 1-7 4-7 9h6v13z'/%3E%3C/svg%3E") no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M0 26V15C0 6 5 1 13 0l1 4c-5 1-7 4-7 9h6v13zm20 0V15c0-9 5-14 13-15l1 4c-5 1-7 4-7 9h6v13z'/%3E%3C/svg%3E") no-repeat}
 .how{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
-.how li{border-top:2px solid var(--gold);padding-top:16px}
+.how li{position:relative;border-top:1px solid var(--line);padding-top:18px}
+.how li::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--gold);transform:scaleX(.14);transform-origin:left;transition:transform 450ms var(--ease-out)}
 .how b{display:block;font-weight:600;font-size:19px}
 .how span{display:block;color:var(--ink-2);font-size:16px;margin-top:6px}
 
@@ -228,8 +230,8 @@ main:focus{outline:none}
 .reach__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:end}
 .reach h2{font-size:clamp(32px,4vw,48px);line-height:1.08;font-weight:600;letter-spacing:-.025em}
 .reach p{color:var(--ink-2);margin-top:16px;max-width:48ch}
-.reach__mail{display:inline-block;font-size:clamp(22px,3vw,36px);font-weight:600;letter-spacing:-.02em;color:#fff;text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) left 100%/100% 2px no-repeat;padding-bottom:6px;overflow-wrap:anywhere;transition:background-size 300ms var(--ease-out)}
-.reach__mail:hover{background-size:100% 100%;color:#0f1b2d}
+.reach__mail{display:inline-block;font-size:clamp(22px,3vw,36px);font-weight:600;letter-spacing:-.02em;color:#fff;text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) left 100%/100% 1px no-repeat;padding-bottom:6px;overflow-wrap:anywhere;transition:color 200ms var(--ease-out),background-size 200ms var(--ease-out)}
+.reach__mail:hover{color:var(--gold);background-size:100% 3px}
 .reach__row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .reach__row .btn{min-height:44px}
 /* inner page head */
@@ -366,9 +368,6 @@ main>.block:last-child{padding-bottom:104px}
   .social--linkedin:hover{background:#0a66c2;border-color:#0a66c2}
   .social--upwork:hover{background:#14a800;border-color:#14a800}
 }
-.social--small{margin:0;gap:8px}
-.social--small .social__btn{width:40px;height:40px;border-radius:10px}
-.social--small .social__btn svg{width:18px;height:18px}
 .foot__row{align-items:center}
 
 /* hover moments on the rest of the page */
@@ -376,8 +375,6 @@ main>.block:last-child{padding-bottom:104px}
 .cert__logo{transition:transform 300ms var(--ease-out)}
 .xp li>*{transition:transform 240ms var(--ease-out)}
 .xp li::before{transition:background-color 200ms ease,transform 240ms var(--ease-out)}
-.how li{transition:border-color 200ms ease}
-.how li::after{content:"";display:block;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform 400ms var(--ease-out);margin-top:-2px;position:relative;top:-18px}
 .skills>div{transition:background-color 200ms ease}
 .skills dt{transition:color 200ms ease}
 @media (hover:hover) and (pointer:fine){
@@ -385,7 +382,7 @@ main>.block:last-child{padding-bottom:104px}
   .cert:hover .cert__logo{transform:scale(1.06) rotate(-2deg)}
   .xp li:hover>*{transform:translateX(6px)}
   .xp li:hover::before{background:var(--gold);transform:scale(1.25)}
-  .how li:hover::after{transform:scaleX(1)}
+  .how li:hover::before{transform:scaleX(1)}
   .skills>div:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--signal) 8%,transparent),transparent 70%)}
   .skills>div:hover dt{color:var(--ink)}
 }

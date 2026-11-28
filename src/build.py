@@ -176,7 +176,6 @@ def layout(lang, key, path, alt_path, title, desc, body, ld=None, og_type="websi
 <footer class="foot">
   <div class="frame foot__row">
     <p>{NAME}, {CITY}</p>
-    {social_buttons(lang, "social--small")}
     <ul>
       <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
       <li><a href="{PATHS['privacy'][lang]}">{ui['footer_links'][0][1]}</a></li>
@@ -299,7 +298,7 @@ def figure(src, w, h, alt, notes):
 def home(lang):
     pg = PAGES["home"][lang]
     if lang == "en":
-        role = "Cybersecurity specialist focused on security operations and incident response."
+        role = 'SOC &amp; Cybersecurity Lead<span class="hero__focus">Security operations, detection engineering, incident response and threat intelligence.</span>'
         where = "Based in Antananarivo, Madagascar."
         intro = "I help companies detect attacks sooner and handle every incident the same way: I build their SOC, write the detection rules, and turn the response into playbooks the team can follow."
         l1, l2 = "View selected work", "Get in touch"
@@ -316,16 +315,18 @@ def home(lang):
                       "Client host names and the manager name are blurred."]
         how_h = "How I work"
         quote = "My approach is hands-on: I don't just manage security operations; I also design, build, integrate, improve, and operationalize the technologies, intelligence capabilities, and processes behind them."
-        how = [("Build", "The whole stack, from deploying the tools to the detection rules, threat intelligence and monitoring."),
+        how = [("Build", "The whole SOC stack, from deploying the tools to the detection rules and monitoring."),
+               ("Protect", "Infrastructure security: Sophos and Stormshield firewalls, the OGO web application firewall and the Bitdefender GravityZone EDR."),
                ("Lead", "Daily security operations and incident investigations, with the team."),
+               ("Track threats", "Threat intelligence in MISP: nine feeds checked against every alert, and reports linked together so the wider campaign shows up."),
                ("Write it down", "IR playbooks, runbooks, detection use cases and response workflows, so the team handles each incident the same way."),
-               ("Align", "Policies and procedures with ISO 27001 and NIST, and detection coverage measured against MITRE ATT&amp;CK.")]
+               ("Align", "Information systems security policies and procedures with ISO 27001 and NIST, and detection coverage measured against MITRE ATT&amp;CK.")]
         xp_h, sk_h = "Experience", "Skills"
         more = "Full background"
         contact_h = "Get in touch"
         contact_p = "For a role, a contract or a review of your security operations. Email is the quickest way to reach me; I reply in English or French."
     else:
-        role = "Spécialiste en cybersécurité, opérations de sécurité et réponse à incident."
+        role = 'Responsable SOC et cybersécurité<span class="hero__focus">Opérations de sécurité, ingénierie de détection, réponse à incident et renseignement sur la menace.</span>'
         where = "Basé à Antananarivo, Madagascar."
         intro = "J'aide les entreprises à détecter les attaques plus tôt et à traiter chaque incident de la même façon : je construis leur SOC, j'écris les règles de détection et je transforme la réponse en playbooks que l'équipe peut suivre."
         l1, l2 = "Voir les travaux choisis", "Me contacter"
@@ -342,10 +343,12 @@ def home(lang):
                       "Les noms des machines clientes et du manager sont floutés."]
         how_h = "Ma façon de travailler"
         quote = "Mon approche est concrète : je ne me contente pas de gérer les opérations de sécurité, je conçois, je construis, j'intègre, j'améliore et je mets en production les technologies, les capacités de renseignement et les processus qui les font tourner."
-        how = [("Construire", "Toute la pile, du déploiement des outils aux règles de détection, au renseignement sur la menace et à la supervision."),
+        how = [("Construire", "Toute la pile du SOC, du déploiement des outils aux règles de détection et à la supervision."),
+               ("Protéger", "Sécurité des infrastructures : pare-feu Sophos et Stormshield, pare-feu applicatif OGO et EDR Bitdefender GravityZone."),
                ("Diriger", "Les opérations de sécurité au quotidien et les investigations, avec l'équipe."),
+               ("Suivre la menace", "Renseignement sur la menace dans MISP : neuf flux comparés à chaque alerte, et des rapports reliés entre eux pour voir la campagne entière."),
                ("Écrire", "Playbooks IR, runbooks, cas d'usage de détection et workflows de réponse, pour que l'équipe traite chaque incident de la même façon."),
-               ("Aligner", "Politiques et procédures sur ISO 27001 et le NIST, et couverture de détection mesurée avec MITRE ATT&amp;CK.")]
+               ("Aligner", "Politiques et procédures de sécurité des systèmes d'information (SSI) sur ISO 27001 et le NIST, et couverture de détection mesurée avec MITRE ATT&amp;CK.")]
         xp_h, sk_h = "Expérience", "Compétences"
         more = "Parcours complet"
         contact_h = "Me contacter"
