@@ -10,7 +10,7 @@ UI = {
         "menu": "Menu",
         "theme": "Dark theme",
         "lang_label": "Language",
-        "title": "SOC & Cybersecurity Lead, security operations, detection engineering, incident response and threat intelligence",
+        "title": "SOC & Cybersecurity Lead, security operations, detection engineering, threat intelligence, incident response and infrastructure security",
         "footer_rights": f"© 2026 {NAME}",
         "footer_links": [("privacy", "Privacy policy"), ("legal", "Legal notice")],
         "crumb_home": "Home",
@@ -26,7 +26,7 @@ UI = {
         "menu": "Menu",
         "theme": "Thème sombre",
         "lang_label": "Langue",
-        "title": "Responsable SOC et cybersécurité, opérations de sécurité, ingénierie de détection, réponse à incident et renseignement sur la menace",
+        "title": "Responsable SOC et cybersécurité, opérations de sécurité, ingénierie de détection, renseignement sur la menace, réponse à incident et sécurité des infrastructures",
         "footer_rights": f"© 2026 {NAME}",
         "footer_links": [("privacy", "Politique de confidentialité"), ("legal", "Mentions légales")],
         "crumb_home": "Accueil",
@@ -69,56 +69,62 @@ EXPERIENCE = {
         {"when": "July 2023 – present", "title": "SOC Team Lead", "org": "AVEOLYS, Antananarivo", "items": [
             "Built the company's SOC from scratch: Wazuh SIEM with behavior analytics, and an automated response pipeline on Shuffle, TheHive and Cortex with MISP threat intelligence.",
             "Lead the team through the full incident lifecycle: detection, qualification, investigation, containment and post-incident review.",
-            "Wrote the custom detection rules for mail, the web application firewall, Microsoft 365 and Active Directory, each mapped to MITRE ATT&amp;CK.",
-            "Wrote the incident response playbooks and runbooks, keep them up to date after each incident, and run tabletop exercises.",
-            "Lead penetration tests and security audits for AVEOLYS clients from start to finish, and Active Directory audits with the ANSSI's ORADAD tool.",
-            "Deployed Keycloak single sign-on with MFA for internal and client applications.",
-            "Operate Sophos and Stormshield firewalls, Suricata IDS/IPS, a WAF and Bitdefender GravityZone."]},
+            "Wrote custom detection rules for mail, the web application firewall, Microsoft 365, Active Directory and more, each mapped to MITRE ATT&amp;CK.",
+            "Wrote the incident response playbooks and runbooks, and keep developing and improving them after each incident.",
+            "Carry out penetration tests and security audits for AVEOLYS clients, from scoping to the final deliverables, and Active Directory audits with the ANSSI's ORADAD tool.",
+            "Deployed identity and access management (IAM) and single sign-on (SSO) with MFA for internal and client applications.",
+            "Infrastructure security: manage and operate next-generation firewalls (NGFW), IDS/IPS, WAF, EDR and more.",
+            "Write and maintain the security policies and procedures that make up the information systems security policy (PSSI).",
+            "Vulnerability management: identify, prioritize by risk and follow remediation through to verification."]},
         {"when": "May 2021 – June 2023", "title": "Network &amp; Security Engineer", "org": "Huawei Technologies Madagascar", "items": [
-            "Deployed and administered Huawei USG6700E firewalls (NGFW) and the HiSec Endpoint and HiSec Insight security platforms.",
-            "Designed and ran MPLS, IPsec VPN, OSPF and BGP networks, with VLAN segmentation, 802.1X access control and VRRP redundancy.",
-            "Contributed to identity and access management and to business continuity and disaster recovery plans."]},
+            "Managed next-generation firewalls (NGFW) and EDR across the infrastructure.",
+            "Wrote and applied security policies and procedures.",
+            "Designed and configured LAN, WAN and WLAN networks: MPLS, IPsec VPN, OSPF and BGP, with VLAN segmentation, 802.1X access control and VRRP redundancy.",
+            "Managed identity and access management (IAM).",
+            "IT infrastructure resilience, high availability and disaster recovery, in line with business continuity management (BCM): redundancy of network, system and security infrastructure, failover and failback, resilience tests and validation of recovery procedures.",
+            "Daily troubleshooting of VPN tunnels, WAN links and more.",
+            "Site surveys for new LAN, WLAN and WAN deployments and for site extensions."]},
         {"when": "June – August 2019", "title": "IT Security Intern", "org": "MICTSL (Madagascar International Container Terminal Services Ltd)", "items": [
-            "Implemented SolarWinds Security Event Manager (SEM, formerly Log &amp; Event Manager) as the company's SIEM.",
-            "Deployed the SEM virtual appliance on the hypervisor and sized it for the expected log volume.",
-            "Installed SEM agents on the Windows servers and the domain controller to collect Windows event logs and antivirus logs.",
-            "Configured the firewall and network devices to send their logs to SEM over syslog, and enabled the matching connectors to normalize them.",
-            "Built detection rules for repeated failed logins, account lockouts, changes to admin groups and traffic blocked by the firewall.",
-            "Set up email alerting through the company's mail server, with an email template for each rule.",
-            "Created dashboards and scheduled reports for the IT team, and tuned the rules to reduce false positives.",
-            "Applied security patches to workstations and servers, and supported the administration of the LAN and Wi-Fi network."]},
+            "Optimized the company's existing SIEM, SolarWinds Security Event Manager (SEM), by creating and developing detection rules and email alerts.",
+            "Configured the connectors for network devices (switches and routers), Windows servers and Linux servers, each with detection rules in line with the company's policy.",
+            "Built detection rules for unauthorized access, access outside business hours, repeated failed logins, account lockouts and changes to admin groups.",
+            "Set up email alerting through the company's SMTP server, with an email template for each rule.",
+            "LAN troubleshooting and end-user support."]},
     ],
     "fr": [
         {"when": "Juillet 2023 – aujourd'hui", "title": "SOC Team Lead", "org": "AVEOLYS, Antananarivo", "items": [
             "Création du SOC de l'entreprise à partir de zéro : SIEM Wazuh avec analyse comportementale, et chaîne de réponse automatisée avec Shuffle, TheHive et Cortex, enrichie par MISP.",
             "Pilotage de l'équipe sur tout le cycle de vie des incidents : détection, qualification, investigation, confinement et retour d'expérience.",
-            "Rédaction des règles de détection sur mesure pour la messagerie, le WAF, Microsoft 365 et Active Directory, chacune reliée à MITRE ATT&amp;CK.",
-            "Rédaction des playbooks et runbooks de réponse à incident, mis à jour après chaque incident, et animation d'exercices sur table.",
-            "Responsable des tests d'intrusion et audits de sécurité pour les clients d'AVEOLYS, du début à la fin, et des audits Active Directory avec l'outil ORADAD de l'ANSSI.",
-            "Déploiement de l'authentification unique Keycloak avec MFA pour les applications internes et clientes.",
-            "Exploitation de pare-feu Sophos et Stormshield, de l'IDS/IPS Suricata, d'un WAF et de Bitdefender GravityZone."]},
+            "Rédaction des règles de détection sur mesure pour la messagerie, le WAF, Microsoft 365, Active Directory et d'autres sources, chacune reliée à MITRE ATT&amp;CK.",
+            "Rédaction des playbooks et runbooks de réponse à incident, et leur développement et amélioration continus après chaque incident.",
+            "Réalisation des tests d'intrusion et audits de sécurité pour les clients d'AVEOLYS, du cadrage jusqu'aux livrables, et des audits Active Directory avec l'outil ORADAD de l'ANSSI.",
+            "Déploiement de la gestion des identités et des accès (IAM) et de l'authentification unique (SSO) avec MFA pour les applications internes et clientes.",
+            "Sécurité des infrastructures : gestion et exploitation de pare-feu nouvelle génération (NGFW), IDS/IPS, WAF, EDR et autres.",
+            "Rédaction et mise à jour des politiques et procédures de sécurité de la politique de sécurité des systèmes d'information (PSSI).",
+            "Gestion des vulnérabilités : identification, priorisation selon le risque et suivi des corrections jusqu'à leur vérification."]},
         {"when": "Mai 2021 – juin 2023", "title": "Ingénieur réseau et sécurité", "org": "Huawei Technologies Madagascar", "items": [
-            "Déploiement et administration des pare-feu nouvelle génération Huawei USG6700E et des plateformes de sécurité HiSec Endpoint et HiSec Insight.",
-            "Conception et exploitation de réseaux MPLS, VPN IPsec, OSPF et BGP, avec segmentation VLAN, contrôle d'accès 802.1X et redondance VRRP.",
-            "Participation à la gestion des identités et des accès, et aux plans de continuité et de reprise d'activité."]},
+            "Gestion des pare-feu nouvelle génération (NGFW) et de l'EDR de l'infrastructure.",
+            "Rédaction et application des politiques et procédures de sécurité.",
+            "Conception et configuration des réseaux LAN, WAN et WLAN : MPLS, VPN IPsec, OSPF et BGP, avec segmentation VLAN, contrôle d'accès 802.1X et redondance VRRP.",
+            "Gestion des identités et des accès (IAM).",
+            "Résilience, haute disponibilité et reprise après sinistre de l'infrastructure IT, dans le respect de la gestion de la continuité d'activité (BCM) : redondance des infrastructures réseau, systèmes et sécurité, mécanismes de failover et failback, tests de résilience et validation des procédures de reprise.",
+            "Dépannage quotidien des tunnels VPN, des liens WAN et autres.",
+            "Site surveys pour les nouveaux déploiements LAN, WLAN et WAN et pour l'extension des sites."]},
         {"when": "Juin – août 2019", "title": "Stagiaire en sécurité informatique", "org": "MICTSL (Madagascar International Container Terminal Services Ltd)", "items": [
-            "Mise en place de SolarWinds Security Event Manager (SEM, anciennement Log &amp; Event Manager) comme SIEM de l'entreprise.",
-            "Déploiement de l'appliance virtuelle SEM sur l'hyperviseur, dimensionnée selon le volume de journaux attendu.",
-            "Installation des agents SEM sur les serveurs Windows et le contrôleur de domaine pour collecter les journaux d'événements Windows et ceux de l'antivirus.",
-            "Configuration du pare-feu et des équipements réseau pour envoyer leurs journaux à SEM en syslog, et activation des connecteurs correspondants pour les normaliser.",
-            "Création de règles de détection : échecs de connexion répétés, verrouillages de comptes, modifications des groupes d'administration et trafic bloqué par le pare-feu.",
-            "Mise en place des alertes par e-mail via le serveur de messagerie de l'entreprise, avec un modèle d'e-mail par règle.",
-            "Création de tableaux de bord et de rapports planifiés pour l'équipe IT, et réglage des règles pour limiter les faux positifs.",
-            "Application des correctifs de sécurité sur les postes et les serveurs, et appui à l'administration du réseau local et du Wi-Fi."]},
+            "Optimisation du SIEM déjà en place, SolarWinds Security Event Manager (SEM), par la création et le développement de règles de détection et d'alertes par e-mail.",
+            "Configuration des connecteurs pour les équipements réseau (switchs et routeurs), les serveurs Windows et les serveurs Linux, chacun avec ses règles de détection conformes à la politique de l'entreprise.",
+            "Création de règles de détection : accès non autorisés, accès en dehors des heures de travail, échecs de connexion répétés, verrouillages de comptes et modifications des groupes d'administration.",
+            "Mise en place des alertes par e-mail via le serveur SMTP de l'entreprise, avec un modèle d'e-mail par règle.",
+            "Dépannage du réseau local et support aux utilisateurs."]},
     ],
 }
 
 SKILLS = {
     "en": [
         ("Detection and response", "SIEM (Wazuh, ELK, SolarWinds SEM), SOAR (Shuffle, TheHive, Cortex), threat intelligence (MISP), EDR (Bitdefender GravityZone), incident response, threat hunting, malware analysis in a sandbox, YARA"),
-        ("Threat intelligence", "MISP and OpenCTI, OSINT and dark web monitoring, IoC and TTP analysis with MITRE ATT&amp;CK and the Cyber Kill Chain, structured analytic techniques, threat intelligence reports"),
+        ("Threat intelligence", "MISP and OpenCTI, OSINT, IoC and TTP analysis with MITRE ATT&amp;CK and the Cyber Kill Chain, structured analytic techniques, threat intelligence reports"),
         ("Detection engineering", "Custom rules and decoders, correlation rules, detection use cases, MITRE ATT&amp;CK mapping, alert tuning"),
-        ("Network security", "Firewalls (Sophos, Stormshield, Huawei USG), Suricata IDS/IPS, WAF, IPsec VPN"),
+        ("Network security", "Next-generation firewalls (NGFW) (Sophos, Stormshield, Huawei USG), Suricata IDS/IPS, WAF, IPsec VPN"),
         ("Routing and switching", "Cisco, Huawei, HPE Aruba and ProCurve: OSPF, BGP, MPLS, VLAN, 802.1X, VRRP"),
         ("Identity and access management (IAM)", "Keycloak SSO, MFA, OIDC and SAML, Active Directory and Kerberos, AD audits (ORADAD, PingCastle, BloodHound)"),
         ("Automation", "Python and Bash, regular expressions, analysis of large log datasets"),
@@ -128,9 +134,9 @@ SKILLS = {
     ],
     "fr": [
         ("Détection et réponse", "SIEM (Wazuh, ELK, SolarWinds SEM), SOAR (Shuffle, TheHive, Cortex), renseignement sur la menace (MISP), EDR (Bitdefender GravityZone), réponse à incident, threat hunting, analyse de malware en sandbox, YARA"),
-        ("Renseignement sur la menace", "MISP et OpenCTI, OSINT et surveillance du dark web, analyse d'IoC et de TTP avec MITRE ATT&amp;CK et la Cyber Kill Chain, techniques d'analyse structurée, rapports de renseignement"),
+        ("Renseignement sur la menace", "MISP et OpenCTI, OSINT, analyse d'IoC et de TTP avec MITRE ATT&amp;CK et la Cyber Kill Chain, techniques d'analyse structurée, rapports de renseignement"),
         ("Ingénierie de détection", "Règles et décodeurs sur mesure, règles de corrélation, cas d'usage de détection, mapping MITRE ATT&amp;CK, réglage des alertes"),
-        ("Sécurité réseau", "Pare-feu (Sophos, Stormshield, Huawei USG), IDS/IPS Suricata, WAF, VPN IPsec"),
+        ("Sécurité réseau", "Pare-feu nouvelle génération (NGFW) (Sophos, Stormshield, Huawei USG), IDS/IPS Suricata, WAF, VPN IPsec"),
         ("Routage et commutation", "Cisco, Huawei, HPE Aruba et ProCurve : OSPF, BGP, MPLS, VLAN, 802.1X, VRRP"),
         ("Gestion des identités et des accès (IAM)", "SSO Keycloak, MFA, OIDC et SAML, Active Directory et Kerberos, audits AD (ORADAD, PingCastle, BloodHound)"),
         ("Automatisation", "Python et Bash, expressions régulières, analyse de grands volumes de journaux"),
@@ -381,7 +387,7 @@ PROJECTS_RAW = [
 <h2>Runbooks</h2>
 <p>Alongside the playbooks, I write runbooks for the routine work: the exact steps to run a task the same way every time, whoever is on duty.</p>
 <h2>Continuous improvement</h2>
-<p>After every real incident, the post-incident review asks what slowed us down. The answer goes back into the playbook, and often into a new or better detection rule. Tabletop exercises with the team test the playbooks before a real incident does.</p>""",
+<p>After every real incident, the post-incident review asks what slowed us down. The answer goes back into the playbook, and often into a new or better detection rule.</p>""",
       "fr": """<h2>Pourquoi des playbooks</h2>
 <p>À 3 heures du matin, personne ne devrait improviser. Un playbook indique à l'analyste d'astreinte quoi vérifier, quoi confiner et qui appeler, pour un type d'incident précis.</p>
 <h2>Contenu de chaque playbook</h2>
@@ -406,7 +412,7 @@ PROJECTS_RAW = [
 <h2>Runbooks</h2>
 <p>En complément des playbooks, je rédige des runbooks pour le travail courant : les étapes exactes pour faire une tâche de la même façon à chaque fois, quelle que soit la personne d'astreinte.</p>
 <h2>Amélioration continue</h2>
-<p>Après chaque incident réel, le retour d'expérience cherche ce qui nous a ralentis. La réponse revient dans le playbook, et souvent dans une règle de détection nouvelle ou améliorée. Des exercices sur table avec l'équipe testent les playbooks avant qu'un vrai incident ne le fasse.</p>""",
+<p>Après chaque incident réel, le retour d'expérience cherche ce qui nous a ralentis. La réponse revient dans le playbook, et souvent dans une règle de détection nouvelle ou améliorée.</p>""",
     },
   },
   {
@@ -463,9 +469,9 @@ PAGES = {
   },
   "about": {
     "en": {"title": f"About | {NAME}", "desc": "Experience at AVEOLYS, Huawei Technologies Madagascar and MICTSL, skills, certifications and education of Stephanio RAZARISON.", "h1": "About me",
-           "lead": "I started in networks, moved into security, and now build and run security operations. Five years on the defensive side, with offensive testing for clients."},
+           "lead": "I started in networks, moved into security, and now build and run security operations. Five years on the defensive side, focused on threat detection, incident response and security operations, sharpened by offensive security: I test systems the way an attacker would, then build the defenses that stop them."},
     "fr": {"title": f"À propos | {NAME}", "desc": "Expérience chez AVEOLYS, Huawei Technologies Madagascar et MICTSL, compétences, certifications et formation de Stephanio RAZARISON.", "h1": "À propos",
-           "lead": "J'ai commencé dans les réseaux, je suis passé à la sécurité, et aujourd'hui je construis et j'exploite des opérations de sécurité. Cinq ans côté défense, avec des tests offensifs pour des clients."},
+           "lead": "J'ai commencé dans les réseaux, je suis passé à la sécurité, et aujourd'hui je construis et j'exploite des opérations de sécurité. Cinq ans côté défense, centrés sur la détection des menaces, la réponse à incident et les opérations de sécurité, renforcés par la sécurité offensive : je teste les systèmes comme le ferait un attaquant, puis je construis les défenses qui l'arrêtent."},
   },
   "contact": {
     "en": {"title": f"Contact | {NAME}", "desc": "Contact Stephanio RAZARISON for remote cybersecurity work: SOC, incident response, penetration tests and Active Directory audits.", "h1": "Contact",
@@ -489,7 +495,7 @@ PROJECTS = sorted(PROJECTS_RAW, key=lambda p: ORDER.index(p["case"]))
 
 # certificates with their issuer logos (logo None = waiting for the official file)
 CERT_CARDS = [
-    {"logo": "/assets/img/logos/csa.png", "issuer": "EC-Council", "name": {"en": "Certified SOC Analyst (CSA)", "fr": "Certified SOC Analyst (CSA)"}, "state": {"en": "Certified", "fr": "Certifié"}, "done": True},
+    {"logo": "/assets/img/logos/csa.png", "issuer": "EC-Council", "name": {"en": "Certified SOC Analyst (CSA)", "fr": "Certified SOC Analyst (CSA)"}, "state": {"en": "Completed", "fr": "Obtenu"}, "done": True},
     {"logo": "/assets/img/logos/cisco.svg", "issuer": "Cisco Networking Academy", "name": {"en": "Ethical Hacker", "fr": "Ethical Hacker"}, "state": {"en": "Completed", "fr": "Obtenu"}, "done": True},
     {"logo": "/assets/img/logos/isc2.svg", "issuer": "ISC2", "name": {"en": "CISSP", "fr": "CISSP"}, "state": {"en": "In preparation", "fr": "En préparation"}, "done": False},
     {"logo": "/assets/img/logos/ist.png", "issuer": "IST Antsiranana", "name": {"en": "Bachelor's degree, Systems and Networks", "fr": "Licence, Systèmes et Réseaux"}, "state": {"en": "2021", "fr": "2021"}, "done": True},

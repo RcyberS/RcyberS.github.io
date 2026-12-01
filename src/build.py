@@ -231,7 +231,7 @@ def case_grid(lang, h="h3", cta=True):
 def flow_svg(lang):
     """Logs from five sources reach Wazuh; only level 10+ alerts travel on to Shuffle and TheHive."""
     src = T(lang, ["Endpoints and servers", "Web app firewall", "Active Directory", "Microsoft 365", "Mail server"],
-                  ["Postes et serveurs", "Pare-feu applicatif", "Active Directory", "Microsoft 365", "Serveur de messagerie"])
+                  ["Postes et serveurs", "Pare-feu applicatif", "Active Directory", "Microsoft 365", "Messagerie"])
     ys = [50, 120, 190, 260, 330]
     parts = []
     for i, (label, y) in enumerate(zip(src, ys)):
@@ -246,16 +246,16 @@ def flow_svg(lang):
     def node(x, y, w, label, cls=""):
         return (f'<g class="fl-node{cls}" tabindex="-1"><rect x="{x - w / 2}" y="{y - 19}" width="{w}" height="38" rx="10"/>'
                 f'<text x="{x}" y="{y + 5}" text-anchor="middle">{label}</text></g>')
-    alert_t = T(lang, "level ≥ 10", "niveau ≥ 10")
-    parts.append('<path id="fl-a" class="fl-line fl-line--alert" d="M306 190 H430"/>')
-    parts.append('<path id="fl-c" class="fl-line fl-line--enrich" d="M470 171 V109"/><path id="fl-m" class="fl-line fl-line--enrich" d="M470 209 V271"/>')
+    alert_t = T(lang, "high severity", "sévérité haute")
+    parts.append('<path id="fl-a" class="fl-line fl-line--alert" d="M306 190 H412"/>')
+    parts.append('<path id="fl-c" class="fl-line fl-line--enrich" d="M484 171 V109"/><path id="fl-m" class="fl-line fl-line--enrich" d="M484 209 V271"/>')
     parts.append(f'<text class="fl-tag" x="368" y="166" text-anchor="middle">{alert_t}</text>')
-    parts.append(node(270, 190, 72, "Wazuh", " fl-node--hub"))
-    parts.append(node(470, 190, 80, "TheHive"))
-    parts.append(node(470, 90, 80, "Cortex"))
-    parts.append(node(470, 290, 80, "MISP"))
-    # Shuffle sits on the alert line
-    parts.append('<g class="fl-node fl-node--soar"><rect x="331" y="176" width="74" height="28" rx="14"/><text x="368" y="195" text-anchor="middle">Shuffle</text></g>')
+    parts.append(node(270, 190, 72, "SIEM", " fl-node--hub"))
+    parts.append(node(484, 190, 144, T(lang, "Case management", "Gestion des cas")))
+    parts.append(node(484, 90, 144, T(lang, "Enrichment", "Enrichissement")))
+    parts.append(node(484, 290, 144, T(lang, "Threat intel", "Renseignement")))
+    # SOAR sits on the alert line
+    parts.append('<g class="fl-node fl-node--soar"><rect x="331" y="176" width="74" height="28" rx="14"/><text x="368" y="195" text-anchor="middle">SOAR</text></g>')
     for k in range(2):
         b0 = 0.6 + k * 1.6
         parts.append(f'<circle class="fl-alert" r="5" opacity="0"><animateMotion dur="3.2s" begin="{b0}s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.3;.7;1" calcMode="linear"><mpath href="#fl-a"/></animateMotion>'
@@ -263,9 +263,9 @@ def flow_svg(lang):
     for pid in ("fl-c", "fl-m"):
         parts.append(f'<circle class="fl-enrich" r="3.5" opacity="0"><animateMotion dur="3.2s" begin="0.6s" repeatCount="indefinite" keyPoints="0;0;1;0;0" keyTimes="0;.72;.84;.96;1" calcMode="linear"><mpath href="#{pid}"/></animateMotion>'
                      f'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.7;.74;.95;1" dur="3.2s" begin="0.6s" repeatCount="indefinite"/></circle>')
-    title = T(lang, "Animated diagram of my SOC log flow", "Schéma animé du flux de journaux de mon SOC")
-    desc = T(lang, "Logs from endpoints and servers, the web application firewall, Active Directory, Microsoft 365 and the mail server flow into Wazuh. Only alerts at level 10 or above go on through Shuffle to TheHive, where Cortex and MISP enrich them.",
-                   "Les journaux des postes et serveurs, du pare-feu applicatif, d'Active Directory, de Microsoft 365 et du serveur de messagerie arrivent dans Wazuh. Seules les alertes de niveau 10 ou plus passent par Shuffle jusqu'à TheHive, où Cortex et MISP les enrichissent.")
+    title = T(lang, "Animated diagram of the detection and response flow of my SOC", "Schéma animé du flux de détection et de réponse de mon SOC")
+    desc = T(lang, "Logs from endpoints and servers, the web application firewall, Active Directory, Microsoft 365 and the mail server flow into the SIEM. Only high-severity alerts go on through the SOAR to case management, where each case is enriched with analyzers and threat intelligence.",
+                   "Les journaux des postes et serveurs, du pare-feu applicatif, d'Active Directory, de Microsoft 365 et du serveur de messagerie arrivent dans le SIEM. Seules les alertes de sévérité haute passent par le SOAR jusqu'à la gestion des cas, où chaque cas est enrichi par des analyseurs et le renseignement sur la menace.")
     return (f'<svg class="flowmap" viewBox="0 28 560 324" role="img" aria-labelledby="fl-t fl-d"><title id="fl-t">{title}</title><desc id="fl-d">{desc}</desc>'
             + "".join(parts) + "</svg>")
 
@@ -298,9 +298,9 @@ def figure(src, w, h, alt, notes):
 def home(lang):
     pg = PAGES["home"][lang]
     if lang == "en":
-        role = 'SOC &amp; Cybersecurity Lead<span class="hero__focus">Security operations, detection engineering, incident response and threat intelligence.</span>'
+        role = 'SOC &amp; Cybersecurity Lead<span class="hero__focus">Security Operations, Detection Engineering, Threat Intelligence, Incident Response &amp; Infrastructure Security.</span>'
         where = "Based in Antananarivo, Madagascar."
-        intro = "I help companies detect attacks sooner and handle every incident the same way: I build their SOC, write the detection rules, and turn the response into playbooks the team can follow."
+        intro = "I help organizations strengthen their security operations, detect threats earlier and respond to incidents with confidence. From building SOC capabilities and engineering detection rules to developing actionable response playbooks, I turn cybersecurity strategy into practical, repeatable operations."
         l1, l2 = "View selected work", "Get in touch"
         now = [("Now", "SOC Team Lead at AVEOLYS, since July 2023"), ("Before", "Network and security engineer at Huawei Technologies Madagascar, 2021 to 2023"), ("Speaks", "English, French, Malagasy")]
         work_h, work_p = "Selected work", "Six pieces of work, listed the way my team lists its cases. Client findings stay with the clients."
@@ -316,7 +316,7 @@ def home(lang):
         how_h = "How I work"
         quote = "My approach is hands-on: I don't just manage security operations; I also design, build, integrate, improve, and operationalize the technologies, intelligence capabilities, and processes behind them."
         how = [("Build", "The whole SOC stack, from deploying the tools to the detection rules and monitoring."),
-               ("Protect", "Infrastructure security: Sophos and Stormshield firewalls, the OGO web application firewall and the Bitdefender GravityZone EDR."),
+               ("Protect", "Infrastructure security: next-generation firewalls (NGFW), IDS/IPS, web application firewall (WAF) and EDR."),
                ("Lead", "Daily security operations and incident investigations, with the team."),
                ("Track threats", "Threat intelligence in MISP: nine feeds checked against every alert, and reports linked together so the wider campaign shows up."),
                ("Write it down", "IR playbooks, runbooks, detection use cases and response workflows, so the team handles each incident the same way."),
@@ -326,9 +326,9 @@ def home(lang):
         contact_h = "Get in touch"
         contact_p = "For a role, a contract or a review of your security operations. Email is the quickest way to reach me; I reply in English or French."
     else:
-        role = 'Responsable SOC et cybersécurité<span class="hero__focus">Opérations de sécurité, ingénierie de détection, réponse à incident et renseignement sur la menace.</span>'
+        role = 'Responsable SOC et cybersécurité<span class="hero__focus">Opérations de sécurité, ingénierie de détection, renseignement sur la menace, réponse à incident et sécurité des infrastructures.</span>'
         where = "Basé à Antananarivo, Madagascar."
-        intro = "J'aide les entreprises à détecter les attaques plus tôt et à traiter chaque incident de la même façon : je construis leur SOC, j'écris les règles de détection et je transforme la réponse en playbooks que l'équipe peut suivre."
+        intro = "J'aide les organisations à renforcer leurs opérations de sécurité, à détecter les menaces plus tôt et à répondre aux incidents avec assurance. De la mise en place d'un SOC à l'ingénierie des règles de détection et aux playbooks de réponse opérationnels, je transforme la stratégie de cybersécurité en opérations concrètes et reproductibles."
         l1, l2 = "Voir les travaux choisis", "Me contacter"
         now = [("Aujourd'hui", "SOC Team Lead chez AVEOLYS, depuis juillet 2023"), ("Avant", "Ingénieur réseau et sécurité chez Huawei Technologies Madagascar, de 2021 à 2023"), ("Langues", "Français, anglais, malgache")]
         work_h, work_p = "Travaux choisis", "Six réalisations, présentées comme mon équipe présente ses cas. Les constats des clients restent chez les clients."
@@ -344,7 +344,7 @@ def home(lang):
         how_h = "Ma façon de travailler"
         quote = "Mon approche est concrète : je ne me contente pas de gérer les opérations de sécurité, je conçois, je construis, j'intègre, j'améliore et je mets en production les technologies, les capacités de renseignement et les processus qui les font tourner."
         how = [("Construire", "Toute la pile du SOC, du déploiement des outils aux règles de détection et à la supervision."),
-               ("Protéger", "Sécurité des infrastructures : pare-feu Sophos et Stormshield, pare-feu applicatif OGO et EDR Bitdefender GravityZone."),
+               ("Protéger", "Sécurité des infrastructures : pare-feu nouvelle génération (NGFW), IDS/IPS, pare-feu applicatif (WAF) et EDR."),
                ("Diriger", "Les opérations de sécurité au quotidien et les investigations, avec l'équipe."),
                ("Suivre la menace", "Renseignement sur la menace dans MISP : neuf flux comparés à chaque alerte, et des rapports reliés entre eux pour voir la campagne entière."),
                ("Écrire", "Playbooks IR, runbooks, cas d'usage de détection et workflows de réponse, pour que l'équipe traite chaque incident de la même façon."),
@@ -359,8 +359,8 @@ def home(lang):
     xp_html = "".join(f'<li><span class="when">{j["when"]}</span><span class="what"><b>{j["title"]}</b>{j["org"]}</span></li>' for j in EXPERIENCE[lang])
     sk_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in SKILLS[lang] if a not in ("Languages", "Langues"))
     flow = PROJECTS[0]["flow"][lang]
-    pipe_cap = T(lang, "The log flow of the SOC I built at AVEOLYS: everything reaches Wazuh, and only alerts at level 10 or above go on to TheHive, where Cortex and MISP enrich them.",
-                       "Le flux de journaux du SOC que j'ai construit chez AVEOLYS : tout arrive dans Wazuh, et seules les alertes de niveau 10 ou plus vont jusqu'à TheHive, où Cortex et MISP les enrichissent.")
+    pipe_cap = T(lang, "How the SOC I built works: every log reaches the SIEM, only high-severity alerts are passed on by the SOAR, and each case arrives already enriched with threat intelligence, so analysts start with the context in hand.",
+                       "Le fonctionnement du SOC que j'ai construit : tous les journaux arrivent dans le SIEM, seules les alertes de sévérité haute sont transmises par le SOAR, et chaque cas arrive déjà enrichi par le renseignement sur la menace : l'analyste démarre avec le contexte en main.")
     roles = T(lang, ["Detects: SIEM with behavior analytics", "Routes every level 10+ alert and removes duplicates", "Opens the alert with its observables and MITRE TTPs", "Enrich it: analyzers and threat intelligence"],
                     ["Détecte : SIEM avec analyse comportementale", "Achemine chaque alerte de niveau 10+ et retire les doublons", "Ouvre l'alerte avec ses observables et ses TTP MITRE", "L'enrichissent : analyseurs et renseignement sur la menace"])
     nodes = "".join(f'<li class="pipe__node"><b>{x}</b><span>{roles[i]}</span></li>' for i, x in enumerate(flow))
